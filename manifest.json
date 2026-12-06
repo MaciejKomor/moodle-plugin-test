@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Moodle Quiz Assistant (Gemini)",
+  "version": "1.0.0",
+  "description": "Dyskretna analiza pytań testowych na platformie Moodle 4.x z użyciem Google Gemini API.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Moodle Quiz Assistant"
+  },
+  "commands": {
+    "analyze-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+Q",
+        "mac": "Command+Shift+Q"
+      },
+      "description": "Analizuj pytania Moodle na aktywnej stronie"
+    },
+    "analyze-next": {
+      "suggested_key": {
+        "default": "Alt+Shift+Z",
+        "mac": "Command+Shift+Z"
+      },
+      "description": "Analizuj tylko kolejne pytanie Moodle"
+    },
+    "clear-highlights": {
+      "suggested_key": {
+        "default": "Alt+Shift+X",
+        "mac": "Command+Shift+X"
+      },
+      "description": "Wyczyść wszystkie podświetlenia ze strony"
+    }
+  }
+}
+

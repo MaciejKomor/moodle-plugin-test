@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moodle Quiz Assistant</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8f9fa;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --info-bg: #e0f2fe;
+      --info-text: #075985;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111827;
+        --surface: #1f2937;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --border: #374151;
+        --primary: #3b82f6;
+        --primary-hover: #2563eb;
+        --danger-bg: #450a0a;
+        --danger-text: #fca5a5;
+        --success-bg: #052e16;
+        --success-text: #86efac;
+        --info-bg: #0c4a6e;
+        --info-text: #7dd3fc;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      width: 340px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      background-color: var(--bg);
+      color: var(--text);
+    }
+
+    h1 {
+      margin: 0 0 12px 0;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    input[type="password"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg);
+    }
+
+    .btn-small {
+      width: auto;
+      padding: 7px 10px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .status {
+      padding: 9px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      line-height: 1.4;
+      background: var(--info-bg);
+      color: var(--info-text);
+      word-break: break-word;
+    }
+
+    .status.success {
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status.error {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .hint {
+      margin: 6px 0 0 0;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .shortcuts {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      justify-content: space-between;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .actions-row .btn {
+      flex: 1;
+    }
+
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 1px 4px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>
+    Moodle Assistant
+    <span class="badge">MV3</span>
+  </h1>
+
+  <div class="card">
+    <label for="apiKey">Klucz Google Gemini API</label>
+    <div class="input-row">
+      <input type="password" id="apiKey" placeholder="AIza..." autocomplete="off" spellcheck="false">
+      <button type="button" id="toggleKeyBtn" class="btn btn-secondary btn-small" title="Pokaż/ukryj klucz">Pokaż</button>
+      <button type="button" id="saveKeyBtn" class="btn btn-secondary btn-small">Zapisz</button>
+    </div>
+
+    <label for="modelInput">Model Gemini</label>
+    <div class="input-row" style="margin-bottom: 10px;">
+      <input type="text" id="modelInput" list="modelSuggestions" value="gemini-3.5-flash-lite" placeholder="gemini-3.5-flash-lite" autocomplete="off" spellcheck="false">
+      <button type="button" id="refreshModelsBtn" class="btn btn-secondary btn-small" title="Pobierz aktualne modele z API">Odśwież</button>
+    </div>
+    <datalist id="modelSuggestions">
+      <option value="gemini-3.5-flash-lite">
+    </datalist>
+
+    <label for="markStyleSelect">Styl zaznaczania</label>
+    <select id="markStyleSelect">
+      <option value="dot">Kropka na końcu (dyskretne)</option>
+      <option value="bold-last">Pogrubiona ostatnia litera (dyskretne)</option>
+      <option value="highlight">Zielone podświetlenie</option>
+    </select>
+    <p class="hint">Treść pytań i obrazy z aktywnej karty są wysyłane do Google Gemini API.</p>
+  </div>
+
+  <button type="button" id="analyzeBtn" class="btn btn-primary">Analizuj całą stronę</button>
+  <div class="actions-row">
+    <button type="button" id="analyzeNextBtn" class="btn btn-secondary">Kolejne pytanie</button>
+    <button type="button" id="clearBtn" class="btn btn-secondary">Wyczyść</button>
+  </div>
+
+  <div style="margin-top: 10px;">
+    <div id="statusBox" class="status">Gotowy do analizy strony Moodle.</div>
+  </div>
+
+  <div class="shortcuts">
+    <span>Cała: <kbd id="analyzeShortcut">Alt+Shift+Q</kbd></span>
+    <span>Kolejne: <kbd id="analyzeNextShortcut">Alt+Shift+Z</kbd></span>
+    <span>Wyczyść: <kbd id="clearShortcut">Alt+Shift+X</kbd></span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
